@@ -15,16 +15,16 @@ exports.findAll = (req, res) => {
 exports.create = (req, res) => {
     console.log(req.body)
     // Validate request
-    if (!req.body.cat_name || !req.body.category_id) {
-    res.status(400).send({ message: "Product name, price, and category ID cannot be empty!" });
+    if (!req.body.cat_name) {
+    res.status(400).send({ message: "cetegory name cannot be empty!" });
     return;
     }
     // Create a product object
     const newcategory = new category ({
         cat_name: req.body.cat_name,
         is_deleted: req.body.is_deleted,
-        created_date: req.body.category_id,
-        updated_date: req.body.updated_date,
+        created_date: new Date(),
+        updated_date: new Date(),
     });
     // Save the product in the database
     category.create(newcategory, (error, data) => {
